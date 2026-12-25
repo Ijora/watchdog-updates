@@ -1,4 +1,4 @@
 {
-  "data": "{\"version\":\"0.5.1\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.5.1-setup.exe\",\"sha256\":\"a8eb2d0f4634c8fd618d86202049bc0be8600b2c57914facc00ef4eac7072405\",\"size\":3670966,\"notes\":[\"После дисконнекта «снова на связи» приходит, только когда герой в мире\",\"Алерт, если окно застряло на выборе правил игры или создании персонажа\",\"В логе видно, когда окно свёрнуто и экрана не видно\"]}",
-  "sig": "HKhljhSaIfeBQ/bcG0F+HA8x9uME4qbfGfqS2kneUARtB+XdbPKrR2MZeMmuiTCWEHNkb4gI57kV+6+XyMY4Cw=="
+  "data": "{\"version\":\"0.5.2\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.5.2-setup.exe\",\"sha256\":\"0769ec29c983ff6e02d6cbd1a19f624c73f29bb4ada2635671d535eb8137d750\",\"size\":4554895,\"notes\":[\"Выбор персонажа узнаётся при любом разрешении и в режиме низкой графики\",\"Окно игры больше не мигает жёлтым на Windows 10\"]}",
+  "sig": "iLFNq4VSc5n40lvoCex+reZP1/ThyDGSOwIiM15KlYgmbL6wF7CiMluOzx2IOKAaJ+RZvoC2p1hsOut87yQ7AQ=="
 }
