@@ -1,5 +1,5 @@
 # Signs a new version: next.json names it, the installer lies in files/, the result is latest.json.
-# Without the secret SIGNING_KEY (32 random bytes as hex) nothing is signed.
+# The public half is kept in update.pub and is built into the program. Without the secret SIGNING_KEY (32 random bytes as hex) nothing is signed.
 name: Sign
 on:
   push:
