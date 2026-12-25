@@ -1,0 +1,65 @@
+# Signs a new release. A release comes in as a prerelease with the installer and release.json;
+# after signing it gets latest.json and becomes the latest one.
+# Without the secret SIGNING_KEY (32 random bytes as hex) nothing is signed.
+name: Sign release
+on:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+    paths: [.github/workflows/sign.yml, key-check.txt]
+permissions:
+  contents: write
+concurrency: sign
+jobs:
+  sign:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Load the key
+        id: key
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          key=$(printf %s "$SIGNING_KEY" | tr -d ' \r\n' | tr A-F a-f)
+          if ! printf %s "$key" | grep -Eq '^[0-9a-f]{64}$'; then
+            echo "SIGNING_KEY is missing or is not 64 hex characters"
+            if [ "$GITHUB_EVENT_NAME" = push ]; then exit 0; else exit 1; fi
+          fi
+          umask 077
+          printf '302e020100300506032b657004220420%s' "$key" | tr a-f A-F | basenc --base16 -d | openssl pkey -inform DER -out "$RUNNER_TEMP/key.pem"
+          openssl pkey -in "$RUNNER_TEMP/key.pem" -pubout -outform DER | tail -c 32 | basenc --base16 -w0 | tr A-F a-f > "$RUNNER_TEMP/update.pub"
+          echo "ready=1" >> "$GITHUB_OUTPUT"
+      - name: Publish the public half
+        if: github.event_name == 'push' && steps.key.outputs.ready
+        run: |
+          old=$(gh api "repos/$GH_REPO/contents/update.pub" --jq .content 2>/dev/null | base64 -d || true)
+          if [ "$old" = "$(cat "$RUNNER_TEMP/update.pub")" ]; then exit 0; fi
+          sha=$(gh api "repos/$GH_REPO/contents/update.pub" --jq .sha 2>/dev/null || true)
+          case "$sha" in *[!0-9a-f]*) sha= ;; esac
+          gh api -X PUT "repos/$GH_REPO/contents/update.pub" -f message="Public key" \
+            -f content="$(base64 -w0 "$RUNNER_TEMP/update.pub")" ${sha:+-f sha=$sha} > /dev/null
+      - name: Sign the release
+        if: github.event_name == 'release' && github.event.release.prerelease
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          printf %s "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'
+          version=${TAG#v}
+          file="WoW-Watchdog-$version-setup.exe"
+          mkdir release && cd release
+          gh release download "$TAG" --pattern "$file" --pattern release.json
+          test "$(jq -r .sha256 release.json)" = "$(sha256sum "$file" | cut -d' ' -f1)"
+          jq -cj --arg v "$version" --arg s "$(sha256sum "$file" | cut -d' ' -f1)" --argjson n "$(stat -c %s "$file")" \
+            --arg u "https://github.com/$GH_REPO/releases/download/$TAG/$file" \
+            '{version: $v, url: $u, sha256: $s, size: $n, notes: .notes}' release.json > data
+          { printf 'wow-watchdog-update\n'; cat data; } > signed
+          openssl pkeyutl -sign -inkey "$RUNNER_TEMP/key.pem" -rawin -in signed -out sig
+          jq -n --rawfile d data --arg s "$(base64 -w0 sig)" '{data: $d, sig: $s}' > latest.json
+          gh release upload "$TAG" latest.json
+          gh release edit "$TAG" --prerelease=false --latest
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/key.pem"
