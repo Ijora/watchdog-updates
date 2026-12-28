@@ -1,4 +1,4 @@
 {
-  "data": "{\"version\":\"0.22.1\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.22.1-setup.exe\",\"sha256\":\"7b333a5e8e53fbd71602c78a6e8b0e2f3beb42aac8fe0679aca2ea5e5893aeef\",\"size\":5573103,\"notes\":[\"В заявке от нового человека сразу выбираете срок: 1 день, 7 дней, 30 дней или навсегда\",\"Те же кнопки в разделе «Люди» и в панели\",\"Из окна входа убран лишний блок\"]}",
-  "sig": "7WbpHPwQTGaOzbkIMsP0BnXqnHt74gu2Yd1SoORIaQXgguP1LT9huReRRBPKycsDD3qBa87m/Ylvuc3a+8uLCg=="
+  "data": "{\"version\":\"0.23.0\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.23.0-setup.exe\",\"sha256\":\"5bf430c3ec08da82d94a0f8feb1a58383aaa61c6586cb18d6dd93d94ad0270fc\",\"size\":5564653,\"notes\":[\"Надетые вещи читаются заново: больше нет «Сейчас пусто», когда персонаж одет. После обновления нужен /reload в игре\",\"Частота картинки для каждого ПК меняется с главного компьютера и из панели: от 2 секунд до минуты\",\"Процент опыта округляется так же, как в игре\",\"На снимках видно время с секундами\"]}",
+  "sig": "IQMzhkadus0+0Fv0PYgQWMi0WyCuU+tWu5yQW1jEa1+zM9BbIVj13fAt1RjORU+T1C09ot0URSRxmCTqJ3yjDA=="
 }
