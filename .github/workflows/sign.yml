@@ -1,0 +1,58 @@
+# Signs a new version: next.json names it, the installer lies in files/, the result is latest.json.
+# The public half is kept in update.pub and is built into the program. Without the secret SIGNING_KEY (32 random bytes as hex) nothing is signed.
+name: Sign
+on:
+  push:
+    branches: [main]
+    paths: [next.json, .github/workflows/sign.yml]
+permissions:
+  contents: write
+concurrency: sign
+jobs:
+  sign:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Get the files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git clone --depth 1 --branch main "https://github.com/$GITHUB_REPOSITORY" repo
+      - name: Sign
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          key=$(printf %s "$SIGNING_KEY" | tr -d ' \r\n' | tr a-f A-F)
+          if ! printf %s "$key" | grep -Eq '^[0-9A-F]{64}$'; then
+            echo "SIGNING_KEY is missing or is not 64 hex characters"
+            exit 0
+          fi
+          umask 077
+          pem="$RUNNER_TEMP/key.pem"
+          trap 'rm -f "$pem"' EXIT
+          printf '302E020100300506032B657004220420%s' "$key" | basenc --base16 -d | openssl pkey -inform DER -out "$pem"
+          cd repo
+          umask 022
+          openssl pkey -in "$pem" -pubout -outform DER | tail -c 32 | basenc --base16 -w0 | tr A-F a-f > update.pub
+          if [ -f next.json ]; then
+            version=$(jq -r .version next.json)
+            printf %s "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
+            file="files/WoW-Watchdog-$version-setup.exe"
+            sum=$(sha256sum "$file" | cut -d' ' -f1)
+            test "$sum" = "$(jq -r .sha256 next.json)"
+            jq -cj --arg s "$sum" --argjson n "$(stat -c %s "$file")" \
+              --arg u "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/$file" \
+              '{version: .version, url: $u, sha256: $s, size: $n, notes: .notes}' next.json > "$RUNNER_TEMP/data"
+            { printf 'wow-watchdog-update\n'; cat "$RUNNER_TEMP/data"; } > "$RUNNER_TEMP/signed"
+            openssl pkeyutl -sign -inkey "$pem" -rawin -in "$RUNNER_TEMP/signed" -out "$RUNNER_TEMP/sig"
+            jq -n --rawfile d "$RUNNER_TEMP/data" --arg s "$(base64 -w0 "$RUNNER_TEMP/sig")" '{data: $d, sig: $s}' > latest.json
+          fi
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd repo
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Signed"
+          git push -q origin HEAD:main
