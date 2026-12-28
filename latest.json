@@ -1,4 +1,4 @@
 {
-  "data": "{\"version\":\"0.24.0\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.24.0-setup.exe\",\"sha256\":\"6c21043ae9cc13417440ada08316011a1557d2e16b8700c3b787acbe74c9ef3b\",\"size\":5595971,\"notes\":[\"Личные сообщения передаёт аддон: точный ник, текст и время, без мусора и лишних чатов. После обновления нужен /reload в игре\",\"Кнопка «Удалить чат» в программе, панели и на телефоне\",\"Бот сразу пишет, когда персонажа зовут в группу\"]}",
-  "sig": "5BIFH+MVe2VTfiAuVZBVzxheOOAgTmydgLFcktgLxjxOVHOaveEX4goyi1UVdPRRXjegElce9LilmhH83Z8sBQ=="
+  "data": "{\"version\":\"0.25.0\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.25.0-setup.exe\",\"sha256\":\"d8f842f8d70c0dbb2b9918c6651374feaf789f8a4d83ab252d6236d8d3520103\",\"size\":5641215,\"notes\":[\"Раздел «Почта»: письма персонажей по дням и времени, внутри вещи, количество, цена и золото. После обновления нужен /reload в игре\",\"Раздел «Аукцион»: что выставлено, продано, вернулось, комиссия и чистая прибыль\",\"Оба раздела есть в программе, панели и на телефоне\"]}",
+  "sig": "3yXf168OZr0eOsbe1T7seSh0E3V/vCTWJ7eCfhIcJSQAotwNhL/hxIg8BDCFPWs6eix3qIlu7erSwYsjqY+5CA=="
 }
