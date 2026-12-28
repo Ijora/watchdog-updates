@@ -1,4 +1,4 @@
 {
-  "data": "{\"version\":\"0.22.0\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.22.0-setup.exe\",\"sha256\":\"64dedfd555728555a4ee1b0269d26f33d306723df6b0eb0ecc3c83ec3f21c925\",\"size\":5576445,\"notes\":[\"Программа работает только с ключом владельца бота: при первом запуске открывается окно входа\",\"Доступ можно дать на 1, 7, 30 дней или навсегда, по окончании срока он закрывается сам\",\"Владелец видит в «Люди», что пишут боту, и может ответить\",\"Сломался главный компьютер: новый становится главным по коду из бота, данные возвращаются из копии\",\"Защита от подбора ключей и подделки: таких бот блокирует сам\"]}",
-  "sig": "7IpYe94aEy6+rLlr6P6MD/zIhVlSi9atO7rYyEtGvKsEl91zWfiotBqsiwXMyB1G7d0F+YIevBqLnhshkY7wDg=="
+  "data": "{\"version\":\"0.22.1\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.22.1-setup.exe\",\"sha256\":\"7b333a5e8e53fbd71602c78a6e8b0e2f3beb42aac8fe0679aca2ea5e5893aeef\",\"size\":5573103,\"notes\":[\"В заявке от нового человека сразу выбираете срок: 1 день, 7 дней, 30 дней или навсегда\",\"Те же кнопки в разделе «Люди» и в панели\",\"Из окна входа убран лишний блок\"]}",
+  "sig": "7WbpHPwQTGaOzbkIMsP0BnXqnHt74gu2Yd1SoORIaQXgguP1LT9huReRRBPKycsDD3qBa87m/Ylvuc3a+8uLCg=="
 }
