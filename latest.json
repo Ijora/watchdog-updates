@@ -1,4 +1,4 @@
 {
-  "data": "{\"version\":\"0.25.0\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.25.0-setup.exe\",\"sha256\":\"d8f842f8d70c0dbb2b9918c6651374feaf789f8a4d83ab252d6236d8d3520103\",\"size\":5641215,\"notes\":[\"Раздел «Почта»: письма персонажей по дням и времени, внутри вещи, количество, цена и золото. После обновления нужен /reload в игре\",\"Раздел «Аукцион»: что выставлено, продано, вернулось, комиссия и чистая прибыль\",\"Оба раздела есть в программе, панели и на телефоне\"]}",
-  "sig": "3yXf168OZr0eOsbe1T7seSh0E3V/vCTWJ7eCfhIcJSQAotwNhL/hxIg8BDCFPWs6eix3qIlu7erSwYsjqY+5CA=="
+  "data": "{\"version\":\"0.26.0\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.26.0-setup.exe\",\"sha256\":\"7425da16abc58f186cfe9b54ac7ae71318ed009a75e7a064cd0d07c07ee69834\",\"size\":5719361,\"notes\":[\"Раздел «Фарм»: заходы по зонам сами, карта с точками добычи, золото и опыт в час, что и сколько нафармлено, папки по компьютерам\",\"«Личные»: сообщения приходят за несколько секунд, открытый чат обновляется сам, в программе, панели и на телефоне\"]}",
+  "sig": "XNInt2qpflyvkjTP3ExuqbI5r78M2ywcVuTNlhjdI5mjPC9tM6sZ5byxJTptERYzUUbObjh4oxIWUTIjdwshDA=="
 }
