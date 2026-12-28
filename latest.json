@@ -1,4 +1,4 @@
 {
-  "data": "{\"version\":\"0.26.0\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.26.0-setup.exe\",\"sha256\":\"7425da16abc58f186cfe9b54ac7ae71318ed009a75e7a064cd0d07c07ee69834\",\"size\":5719361,\"notes\":[\"Раздел «Фарм»: заходы по зонам сами, карта с точками добычи, золото и опыт в час, что и сколько нафармлено, папки по компьютерам\",\"«Личные»: сообщения приходят за несколько секунд, открытый чат обновляется сам, в программе, панели и на телефоне\"]}",
-  "sig": "XNInt2qpflyvkjTP3ExuqbI5r78M2ywcVuTNlhjdI5mjPC9tM6sZ5byxJTptERYzUUbObjh4oxIWUTIjdwshDA=="
+  "data": "{\"version\":\"0.27.0\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.27.0-setup.exe\",\"sha256\":\"283af04191644521b149428f29189ceeeb9e35f1a1fbf6c1023e0d7bfede42c1\",\"size\":5741659,\"notes\":[\"Кнопка «Добавить ПК» в боте: ссылка на установщик с кодом внутри, одной хватит на 5 компьютеров, вводить ничего не нужно\",\"Карта зоны в «Фарме» появляется сама, открывать её в игре не нужно\"]}",
+  "sig": "1iltzFLae2KWdZpFa9kvdkgxOBbxTL67h2oJYLJe78sImE6rb3as31rPTXjNJsQ4K58VnJ3CEYLuKMPdiwHJBQ=="
 }
