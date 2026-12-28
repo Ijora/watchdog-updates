@@ -1,4 +1,4 @@
 {
-  "data": "{\"version\":\"0.27.0\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.27.0-setup.exe\",\"sha256\":\"283af04191644521b149428f29189ceeeb9e35f1a1fbf6c1023e0d7bfede42c1\",\"size\":5741659,\"notes\":[\"Кнопка «Добавить ПК» в боте: ссылка на установщик с кодом внутри, одной хватит на 5 компьютеров, вводить ничего не нужно\",\"Карта зоны в «Фарме» появляется сама, открывать её в игре не нужно\"]}",
-  "sig": "1iltzFLae2KWdZpFa9kvdkgxOBbxTL67h2oJYLJe78sImE6rb3as31rPTXjNJsQ4K58VnJ3CEYLuKMPdiwHJBQ=="
+  "data": "{\"version\":\"0.28.0\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.28.0-setup.exe\",\"sha256\":\"59bef12d791df6483819bd067abcc656a7fad667945a930c0293a90dccfc20e8\",\"size\":5733498,\"notes\":[\"Ключ теперь на несколько компьютеров: обычно 5, при создании можно вписать своё число\",\"В «Людях» можно изменить число компьютеров у того, кто уже подключён\",\"Один и тот же ключ вводится на каждом компьютере этого человека, на чужом Telegram он не сработает\"]}",
+  "sig": "DyXCnjDceoGdxx8REVYBNBKfSoya2ZBkcTnXJX0nj5iAp9Hn8PKWTmprfeWR3620GNLyrFO/sltmIVigVkpDDQ=="
 }
