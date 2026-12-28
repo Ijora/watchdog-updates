@@ -1,4 +1,4 @@
 {
-  "data": "{\"version\":\"0.23.0\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.23.0-setup.exe\",\"sha256\":\"5bf430c3ec08da82d94a0f8feb1a58383aaa61c6586cb18d6dd93d94ad0270fc\",\"size\":5564653,\"notes\":[\"Надетые вещи читаются заново: больше нет «Сейчас пусто», когда персонаж одет. После обновления нужен /reload в игре\",\"Частота картинки для каждого ПК меняется с главного компьютера и из панели: от 2 секунд до минуты\",\"Процент опыта округляется так же, как в игре\",\"На снимках видно время с секундами\"]}",
-  "sig": "IQMzhkadus0+0Fv0PYgQWMi0WyCuU+tWu5yQW1jEa1+zM9BbIVj13fAt1RjORU+T1C09ot0URSRxmCTqJ3yjDA=="
+  "data": "{\"version\":\"0.24.0\",\"url\":\"https://raw.githubusercontent.com/Ijora/watchdog-updates/main/files/WoW-Watchdog-0.24.0-setup.exe\",\"sha256\":\"6c21043ae9cc13417440ada08316011a1557d2e16b8700c3b787acbe74c9ef3b\",\"size\":5595971,\"notes\":[\"Личные сообщения передаёт аддон: точный ник, текст и время, без мусора и лишних чатов. После обновления нужен /reload в игре\",\"Кнопка «Удалить чат» в программе, панели и на телефоне\",\"Бот сразу пишет, когда персонажа зовут в группу\"]}",
+  "sig": "5BIFH+MVe2VTfiAuVZBVzxheOOAgTmydgLFcktgLxjxOVHOaveEX4goyi1UVdPRRXjegElce9LilmhH83Z8sBQ=="
 }
